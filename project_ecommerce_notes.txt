@@ -435,3 +435,145 @@ public class CategoryMapper {
     }
 }
 
+##########################
+27March 2026
+##########################
+
+
+6. Create APIReponse Class
+-----------------------------
+package com.product_service.dto;
+
+public class ApiResponse<T> {
+    private String message;
+    private int status;
+    private T data;
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public int getStatus() {
+        return status;
+    }
+
+    public void setStatus(int status) {
+        this.status = status;
+    }
+
+    public T getData() {
+        return data;
+    }
+
+    public void setData(T data) {
+        this.data = data;
+    }
+}
+
+
+7. Develop Controller Layer
+-----------------------------
+package com.product_service.controller;
+
+import com.product_service.dto.ApiResponse;
+import com.product_service.dto.CategoryDto;
+import com.product_service.service.CategoryService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/product")
+public class ProductController {
+
+    private CategoryService categoryService;
+
+    public ProductController(CategoryService categoryService) {
+        this.categoryService = categoryService;
+    }
+
+    @GetMapping("/list/categories")
+    public ResponseEntity<ApiResponse<List<CategoryDto>>> getCategories(){
+        List<CategoryDto> categoriesDto = categoryService.findAll();
+        ApiResponse<List<CategoryDto>> response = new ApiResponse<>();
+        if(categoriesDto!=null){
+            response.setMessage("All categories data fetched");
+            response.setStatus(200);
+            response.setData(categoriesDto);
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        }
+
+        response.setMessage("No categories data found");
+        response.setStatus(500);
+        response.setData(null);
+        return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+}
+
+
+
+
+-----------------------------------------------------
+8. Use the following sql queries to inject data into product_db
+
+INSERT INTO category (id, name) VALUES
+(1, 'Electronics'),
+(2, 'Clothing');
+
+
+INSERT INTO sub_category (id, name, category_id) VALUES
+(1, 'Mobiles', 1),
+(2, 'Laptops', 1),
+(3, 'Shirts', 2),
+(4, 'Shoes', 2);
+
+INSERT INTO products (id, name, sub_category_id) VALUES
+(1, 'iPhone 15', 1),
+(2, 'Samsung Galaxy S24', 1),
+(3, 'MacBook Pro', 2),
+(4, 'Dell XPS', 2),
+(5, 'Formal Shirt', 3),
+(6, 'Running Shoes', 4);
+
+INSERT INTO brand (name, price, product_id) VALUES 
+('Nike', 999.99, 1),
+('Levis', 1999.99, 2),
+('Zara', 2999.99, 3),
+('Apple', 99999.99, 4),
+('Apple', 150000.00, 5);
+
+INSERT INTO size (size, quantity, brand_id) VALUES 
+('S', '10', 1),
+('M', '20', 1),
+('L', '15', 2),
+('XL', '5', 3),
+('Standard', '50', 4);
+
+INSERT INTO images (url, brand_id) VALUES 
+('https://example.com/nike-tshirt.jpg', 1),
+('https://example.com/levis-jeans.jpg', 2),
+('https://example.com/zara-dress.jpg', 3),
+('https://example.com/iphone.jpg', 4),
+('https://example.com/macbook.jpg', 5);
+
+-----------------------------------------------------
+##############################
+interview ques 
+
+ where you use inner join in your project
+----------------------------------------------------
+540 line no -psa till 26 march
+##########################################
+27March 2026
+##########################################
+
+
+
